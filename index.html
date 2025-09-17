@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Halloo my lovey baby Daphne</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Dancing Script', cursive, sans-serif;
+      background: #F9E79F;
+      color: #333;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      width: 100vw;
+      padding: 2rem;
+      box-sizing: border-box;
+      text-align: center;
+      position: relative;
+      animation: none;
+    }
+
+    .active {
+      display: block;
+      animation: zoomIn 0.6s ease;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-top: 2rem;
+      opacity: 0;
+      animation: fadeIn 2s ease-in forwards;
+    }
+
+    button {
+      margin-top: 2rem;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      background-color: #F4D03F;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #F7DC6F;
+    }
+
+    .trophy-img {
+      width: 90%;
+      max-width: 1000px;
+      height: auto;
+      margin-top: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .letter-content {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      text-align: left;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      white-space: pre-wrap;
+    }
+
+    .next-btn {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      background-color: #F4D03F;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .next-btn:hover {
+      background-color: #F7DC6F;
+    }
+
+    /* ===== Styles for Choose + Gallery + Letter ===== */
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .big-button {
+      font-size: 2rem;
+      padding: 2rem 3rem;
+    }
+
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .gallery img {
+      height: 300px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .back-btn {
+      margin-top: 2rem;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      background-color: #F4D03F;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .back-btn:hover {
+      background-color: #F7DC6F;
+    }
+
+    #nextBtnLetter {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+    <source src="https://raw.githubusercontent.com/moonlightinternational22/Happiestgirl.mp3/main/Stephen%20Dawes%20-%20Happiest%20Girl%20(Lyric%20Video).mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Page 1: Welcome -->
+  <div id="page1" class="page active">
+    <h1>Halloo my lovey baby Daphne 💛</h1>
+    <button onclick="startExperience()">Click Here</button>
+  </div>
+
+  <!-- Page 2: Trophy -->
+  <div id="page2" class="page">
+    <h1>Congratulation completing the exam love, I'm so so so proud of you :) You deserve this 🏆</h1>
+    <img src="https://m.media-amazon.com/images/I/61PsAlzDFZL.ACSL1500_.jpg" alt="Trophy" class="trophy-img"/>
+    <button onclick="goToPage('page3')">Click Me</button>
+  </div>
+
+  <!-- Page 3: Fullscreen Letter -->
+  <div id="page3" class="page">
+    <h1 id="letterTitle">Dear my lablab,</h1>
+    <div id="typedLetter" class="letter-content"></div>
+    <button id="nextBtn" class="next-btn" onclick="goToPage('page4')">Next →</button>
+  </div>
+
+  <!-- Page 4: Choose -->
+  <div id="page4" class="page">
+    <h1>Choose 😊</h1>
+    <div class="button-container">
+      <button onclick="goToPage('page5')">it's Us!!</button>
+      <button onclick="goToPage('page6')">Dogz 🐶</button>
+      <button onclick="goToPage('page7')" class="big-button">💌</button>
+    </div>
+  </div>
+
+  <!-- Page 5: It's Out! -->
+  <div id="page5" class="page">
+    <h1>Uss:)! 📸</h1>
+    <div class="gallery">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Ussssss.me.me/main/IMG_20250404_152552_702.jpg" alt="Frame 1">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Ussssss.me.me/main/IMG_20250412_001420_863.jpg" alt="Frame 2">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Ussssss.me.me/main/IMG_20250611_094038_008.jpg" alt="Frame 3">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Ussssss.me.me/main/IMG_20250627_180630_961.jpg" alt="Frame 4">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Ussssss.me.me/main/IMG_20250712_040037_669.jpg" alt="Frame 5">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Ussssss.me.me/main/IMG_20250712_040150_057.jpg"alt="Frame 6">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Ussssss.me.me/main/Messenger_creation_8C65B97C-D499-4CC5-849D-7BD75ACD4207.jpeg" alt="Frame 7">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Ussssss.me.me/main/Messenger_creation_8CDAE8EC-7595-4151-B9D8-C567229E1C36.jpeg" alt="Frame 8">
+    </div>
+    <button class="back-btn" onclick="goToPage('page4')">← Back</button>
+  </div>
+
+  <!-- Page 6: Dogz -->
+  <div id="page6" class="page">
+    <h1>Dogz 🐾</h1>
+    <div class="gallery">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Daphnedogz.her/main/259132979_591929198739548_1320028996268538242_n%20(1).jpg" alt="Dog 1">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Daphnedogz.her/main/259493095_385269443388118_3742637927427077714_n.jpg" alt="Dog 2">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Daphnedogz.her/main/259829545_599939857919079_9104325614769258526_n.jpg" alt="Dog 3">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Daphnedogz.her/main/260787616_916708455939573_5027729040454881248_n.jpg" alt="Dog 4">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Daphnedogz.her/main/301249786_800225174331908_104685172925338060_n.jpg" alt="Dog 5">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Daphnedogz.her/main/302708407_833376564489589_2426147575976865240_n.jpg" alt="Dog 6">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Daphnedogz.her/main/6bc4e4ff-8bb0-4537-842a-629684d2db4fphoto.jpeg" alt="Dog 7">
+      <img src="https://raw.githubusercontent.com/moonlightinternational22/Daphnedogz.her/main/IMG_0321.jpeg" alt="Dog 8">
+    </div>
+    <button class="back-btn" onclick="goToPage('page4')">← Back</button>
+  </div>
+
+  <!-- Page 7: Letter -->
+  <div id="page7" class="page">
+    <h1>Dear Daphne 💌</h1>
+    <div id="typedLetter2" class="letter-content"></div>
+    <button id="nextBtnLetter" class="back-btn" onclick="goToPage('page4')">← Back</button>
+  </div>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+
+    function startExperience() {
+      music.play();
+      goToPage('page2');
+    }
+
+    function goToPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+        p.style.animation = 'none';
+      });
+
+      const nextPage = document.getElementById(pageId);
+      nextPage.classList.add('active');
+      nextPage.style.animation = 'zoomIn 0.6s ease';
+
+      window.scrollTo(0, 0);
+
+      if (pageId === 'page3') {
+        startTyping();
+      }
+      if (pageId === 'page7') {
+        startTyping2();
+      }
+    }
+
+    const letterText = `
+My love, this little website is something I created just for you. It’s not grand or flashy, I hope you'll like it :). I wanted to do something unique, different to congratulate you, something that shows not just my words but also the effort I’m always willing to put for you. This is my way of telling you how proud I am and how much I cherish every progress you make.
+
+I know sometimes you doubt yourself, but I want this to remind you that I see how much effort you put into your study, and I'm so so proud of you because of that. You deserve every compliment, every bit of recognition, and every ounce of love I can give. I love you so much that I can’t help but love you in the most special ways I can think of.
+
+Making this website is just one example of how much I’m always willing and ready to do something for you. Whether it’s something simple or something big, I’ll always be here, putting in effort and time, because that’s what you deserve. You inspire me to give my best, and you make me want to create things that can make you smile and feel loved ♡.
+
+So before I give you the main message, I just want to say that I love you so so much lablab. Every word, every project, every little thing I do is always tied to you. You are my motivation, my happiness, and the reason why I keep finding new ways to show how much I care.
+
+You deserve every single word I say, and I mean every single word, every cheer when you achieve something, every hug when you need comfort, and of course, all of my kisses hehe 😚. You deserve all of it and even more, because you’re the most special person to me. I’ll never get tired of reminding you how much you mean to me, and I’ll keep showing it in every way I can.
+
+I’ll always be here, cheering you on, believing in you, and loving you with everything I have.
+
+I love you so much 💛 
+Your biggest fan, jasphyyy :)
+`;
+
+    let i = 0;
+    function startTyping() {
+      const target = document.getElementById('typedLetter');
+      const nextBtn = document.getElementById('nextBtn');
+      target.innerHTML = '';
+      i = 0;
+      const speed = 20;
+
+      function type() {
+        if (i < letterText.length) {
+          target.innerHTML += letterText.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else {
+          nextBtn.style.display = 'inline-block';
+        }
+      }
+      type();
+    }
+
+    const letterText2 = `
+Dear Daphne,
+
+My love, this website is something simple I made for you, but I really hope you enjoy it. It’s my way of showing how proud I am of you and how much I love you. I know it’s not some big grand gift, but it’s filled with effort, because that’s what you deserve.=)
+
+I hope that while you are browsing I made you smile even just a little, because that’s all I want love, to make you happy:). I want you to see and feel how much I appreciate you and how much I will always be here to cheer you. You deserve every single codes I put on this web, every kind word, and every ounce of love I can give.
+
+Congratulations, my most delicate princess baby. for finishing the test, and that already makes me so proud of you. I know how hard you worked for it, how stressed and pressured you felt, and yet you still made it through. And for me hat’s what makes you so amazing.
+
+And listen love, no matter what score you get, it doesn’t change anything. I will always be proud of you. For me, it’s not about numbers or grades it’s about you giving your best, and you did it. That’s more than enough for me. You’re already a winner for me, and will always be the winner<3, and nothing can change that.
+
+I also want you to remember that you’ll never face things alone. I’ll always be here, whether you succeed, fail, laugh, or cry. I’ll be beside you through all of it. You don’t have to carry the weight by yourself, because you have me, and I’ll never let you go through anything alone.
+
+So I hope you enjoy this little website I made for you. It’s my way of telling how proud I am, and to keep reminding you that I’ll always love you no matter what. Always remember that you deserve every word, every cheer, every hug, and every kiss from me 😚.
+
+I love you so much my Regina Mea.
+your lablab, jasphyyy 💛
+`;
+
+    let j = 0;
+    function startTyping2() {
+      const target = document.getElementById('typedLetter2');
+      const nextBtnLetter = document.getElementById('nextBtnLetter');
+      target.innerHTML = '';
+      j = 0;
+      const speed = 20;
+
+      function type2() {
+        if (j < letterText2.length) {
+          target.innerHTML += letterText2.charAt(j);
+          j++;
+          setTimeout(type2, speed);
+        } else {
+          nextBtnLetter.style.display = 'inline-block';
+        }
+      }
+      type2();
+    }
+  </script>
+
+</body>
+</html>
